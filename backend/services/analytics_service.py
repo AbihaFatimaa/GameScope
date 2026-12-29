@@ -1,0 +1,331 @@
+
+import platform
+
+import pandas as pd
+from pathlib import Path
+
+# Locate the cleaned dataset
+DATA_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "data"
+    / "processed"
+    / "vgsales_cleaned.csv"
+)
+
+# Load dataset once
+df = pd.read_csv(DATA_PATH)
+
+
+def get_dashboard_kpis():
+    """Return the main dashboard statistics."""
+
+    return {
+    "total_games": int(len(df)),
+    "unique_titles": int(df["Name"].nunique()),
+    "total_global_sales": round(float(df["Global_Sales"].sum()), 2),
+    "total_platforms": int(df["Platform"].nunique()),
+    "total_genres": int(df["Genre"].nunique())
+    }
+
+def get_regional_sales():
+    """Return total sales by region."""
+
+    regions = {
+        "North America": "NA_Sales",
+        "Europe": "EU_Sales",
+        "Japan": "JP_Sales",
+        "Other": "Other_Sales"
+    }
+
+    return {
+        region: round(float(df[column].sum()), 2)
+        for region, column in regions.items()
+    }
+
+def get_top_games(limit: int = 10):
+    """Return the highest-selling games."""
+
+    top_games = (
+        df.groupby("Name", as_index=False)
+        .agg(
+            Global_Sales=("Global_Sales", "sum"),
+            Platform=("Platform", "nunique")
+        )
+        .sort_values("Global_Sales", ascending=False)
+        .head(limit)
+    )
+
+    top_games = top_games.rename(
+        columns={"Platform": "platform_count"}
+    )
+
+    top_games["Global_Sales"] = top_games["Global_Sales"].round(2)
+
+    return top_games.to_dict(orient="records")
+
+
+def get_top_publishers(limit: int = 10):
+    """Return the highest-selling publishers."""
+
+    top_publishers = (
+        df.groupby("Publisher", as_index=False)
+        .agg(
+            Global_Sales=("Global_Sales", "sum"),
+            Game_Count=("Name", "nunique")
+        )
+        .sort_values("Global_Sales", ascending=False)
+        .head(limit)
+    )
+
+    top_publishers["Global_Sales"] = (
+        top_publishers["Global_Sales"].round(2)
+    )
+
+    return top_publishers.to_dict(orient="records")
+
+def get_sales_trends():
+    """Return yearly game releases and global sales trends."""
+
+    yearly_data = (
+        df.dropna(subset=["Year_of_Release"])
+        .groupby("Year_of_Release", as_index=False)
+        .agg(
+            Global_Sales=("Global_Sales", "sum"),
+            Game_Entries=("Name", "count"),
+            Unique_Titles=("Name", "nunique")
+        )
+        .sort_values("Year_of_Release")
+    )
+
+    yearly_data["Global_Sales"] = (
+        yearly_data["Global_Sales"].round(2)
+    )
+
+    yearly_data["Year_of_Release"] = (
+        yearly_data["Year_of_Release"].astype(int)
+    )
+
+    return yearly_data.to_dict(orient="records")
+
+def get_genre_performance():
+    """Compare sales performance across genres."""
+
+    genre_data = (
+        df.dropna(subset=["Genre"])
+        .groupby("Genre", as_index=False)
+        .agg(
+            Global_Sales=("Global_Sales", "sum"),
+            Game_Entries=("Name", "count"),
+            Unique_Titles=("Name", "nunique"),
+            Average_Sales=("Global_Sales", "mean")
+        )
+        .sort_values("Global_Sales", ascending=False)
+    )
+
+    genre_data[["Global_Sales", "Average_Sales"]] = (
+        genre_data[["Global_Sales", "Average_Sales"]].round(2)
+    )
+
+    return genre_data.to_dict(orient="records")
+
+def get_platform_performance():
+    """Compare sales performance across platforms."""
+
+    platform_data = (
+        df.dropna(subset=["Platform"])
+        .groupby("Platform", as_index=False)
+        .agg(
+            Global_Sales=("Global_Sales", "sum"),
+            Game_Entries=("Name", "count"),
+            Unique_Titles=("Name", "nunique"),
+            Average_Sales=("Global_Sales", "mean")
+        )
+        .sort_values("Global_Sales", ascending=False)
+    )
+
+    platform_data[["Global_Sales", "Average_Sales"]] = (
+        platform_data[["Global_Sales", "Average_Sales"]].round(2)
+    )
+
+    return platform_data.to_dict(orient="records")
+
+def search_games(
+    search: str = None,
+    genre: str = None,
+    platform: str = None,
+    publisher: str = None,
+    year: int = None,
+    limit: int = 20,
+    offset: int = 0
+):
+    """Search and filter game records."""
+
+    filtered = df.copy()
+
+    # Search by game title
+    if search:
+        filtered = filtered[
+            filtered["Name"].str.contains(
+                search, case=False, na=False, regex=False
+            )
+        ]
+
+    # Apply exact filters
+    if genre:
+        filtered = filtered[
+        filtered["Genre"].str.lower() == genre.lower()
+    ]
+
+    if platform:
+        filtered = filtered[
+        filtered["Platform"].str.lower() == platform.lower()
+    ]
+
+    if publisher:
+        filtered = filtered[
+        filtered["Publisher"].str.lower() == publisher.lower()
+    ]
+
+    if year is not None:
+        filtered = filtered[
+            filtered["Year_of_Release"] == year
+        ]
+
+    # Total matching records before pagination
+    total = len(filtered)
+
+    # Sort by sales, highest first
+    filtered = filtered.sort_values(
+        "Global_Sales", ascending=False
+    )
+
+    # Select fields for the dashboard table
+    columns = [
+        "Name",
+        "Platform",
+        "Year_of_Release",
+        "Genre",
+        "Publisher",
+        "Global_Sales",
+        "NA_Sales",
+        "EU_Sales",
+        "JP_Sales",
+        "Other_Sales",
+        "Rating"
+    ]
+
+    results = filtered[columns].iloc[offset:offset + limit].copy()
+
+    # Convert missing values to JSON-compatible nulls
+    results = results.astype(object).where(
+        pd.notna(results), None
+    )
+
+    return {
+        "total_results": int(total),
+        "limit": limit,
+        "offset": offset,
+        "results": results.to_dict(orient="records")
+    }
+
+def compare_games(game_names: list[str]):
+    comparisons = []
+    not_found = []
+
+    for game_name in game_names:
+        matched = df[
+            df["Name"].str.strip().str.casefold()
+            == game_name.strip().casefold()
+        ].copy()
+
+        if matched.empty:
+            not_found.append(game_name)
+            continue
+
+        matched = matched.sort_values(
+            "Global_Sales", ascending=False
+        )
+
+        release_years = sorted(
+            int(year)
+            for year in matched["Year_of_Release"].dropna().unique()
+        )
+
+        comparisons.append({
+            "name": game_name,
+            "total_global_sales": round(
+                float(matched["Global_Sales"].sum()), 2
+            ),
+            "regional_sales": {
+                "North America": round(
+                    float(matched["NA_Sales"].sum()), 2
+                ),
+                "Europe": round(
+                    float(matched["EU_Sales"].sum()), 2
+                ),
+                "Japan": round(
+                    float(matched["JP_Sales"].sum()), 2
+                ),
+                "Other": round(
+                    float(matched["Other_Sales"].sum()), 2
+                )
+            },
+            "platforms": sorted(
+                matched["Platform"].dropna().unique().tolist()
+            ),
+            "release_years": release_years,
+            "genres": sorted(
+                matched["Genre"].dropna().unique().tolist()
+            ),
+            "publishers": sorted(
+                matched["Publisher"].dropna().unique().tolist()
+            ),
+            "platform_releases": (
+                matched[
+                    [
+                        "Platform",
+                        "Year_of_Release",
+                        "Global_Sales",
+                        "NA_Sales",
+                        "EU_Sales",
+                        "JP_Sales",
+                        "Other_Sales"
+                    ]
+                ]
+                .astype(object)
+                .where(pd.notna(matched[
+                    [
+                        "Platform",
+                        "Year_of_Release",
+                        "Global_Sales",
+                        "NA_Sales",
+                        "EU_Sales",
+                        "JP_Sales",
+                        "Other_Sales"
+                    ]
+                ]), None)
+                .to_dict(orient="records")
+            )
+        })
+
+    return {
+        "comparisons": comparisons,
+        "not_found": not_found
+    }
+
+def get_filter_options():
+    return {
+        "genres": sorted(
+            df["Genre"].dropna().unique().tolist()
+        ),
+        "platforms": sorted(
+            df["Platform"].dropna().unique().tolist()
+        ),
+        "publishers": sorted(
+            df["Publisher"].dropna().unique().tolist()
+        ),
+        "years": sorted(
+            int(year)
+            for year in df["Year_of_Release"].dropna().unique()
+        )
+    }

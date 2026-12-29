@@ -1,4 +1,4 @@
-
+from backend.routes.analytics import router as analytics_router
 from fastapi import FastAPI
 from backend.routes.prediction import router as prediction_router
 
@@ -25,3 +25,4 @@ def health_check():
 
 
 app.include_router(prediction_router)
+app.include_router(analytics_router)
