@@ -10,6 +10,7 @@ from backend.services.analytics_service import (
     get_platform_performance,
     search_games,
     get_filter_options,
+    get_regional_preferences,
     compare_games
 )
 
@@ -75,3 +76,6 @@ def game_comparison(
 @router.get("/filter-options")
 def filter_options():
     return get_filter_options()
+@router.get("/regional-preferences")
+def regional_preferences():
+    return get_regional_preferences()

@@ -329,3 +329,30 @@ def get_filter_options():
             for year in df["Year_of_Release"].dropna().unique()
         )
     }
+def get_regional_preferences():
+    regions = {
+        "North America": "NA_Sales",
+        "Europe": "EU_Sales",
+        "Japan": "JP_Sales",
+        "Other": "Other_Sales"
+    }
+
+    result = {}
+
+    for region, column in regions.items():
+        preferences = (
+            df.groupby("Genre")[column]
+            .sum()
+            .sort_values(ascending=False)
+            .round(2)
+        )
+
+        result[region] = [
+            {
+                "genre": genre,
+                "sales": float(sales)
+            }
+            for genre, sales in preferences.items()
+        ]
+
+    return result
