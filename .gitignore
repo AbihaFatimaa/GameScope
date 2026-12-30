@@ -23,6 +23,7 @@ data/raw/*
 
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/vgsales_cleaned.csv
 
 # Machine learning generated files
 *.pkl
