@@ -107,4 +107,10 @@ export const api = {
       method: "POST",
       body: JSON.stringify(gameData),
     }),
+  // Ask GameScope AI Research Assistant
+  askRag: (question) =>
+    request("/rag/ask", {
+      method: "POST",
+      body: JSON.stringify({ question }),
+    }),
 };

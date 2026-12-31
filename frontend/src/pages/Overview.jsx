@@ -9,6 +9,7 @@ import TopGames from "../components/dashboard/TopGames";
 import TopPublishers from "../components/dashboard/TopPublishers";
 import RegionalSalesChart from "../components/charts/RegionalSalesChart";
 import SalesTrendsChart from "../components/charts/SalesTrendsChart";
+import ResearchAssistant from "../components/ai/ResearchAssistant";
 
 export default function Overview() {
   const [filters, setFilters] = useState({
@@ -103,6 +104,8 @@ export default function Overview() {
           </section>
         </>
       )}
+
+      <ResearchAssistant />
     </main>
   );
 }
