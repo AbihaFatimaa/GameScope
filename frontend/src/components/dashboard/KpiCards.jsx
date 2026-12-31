@@ -1,4 +1,5 @@
-﻿function formatNumber(value) {
+﻿
+function formatNumber(value) {
   return new Intl.NumberFormat("en-US").format(value ?? 0);
 }
 
@@ -12,6 +13,11 @@ export default function KpiCards({ kpis }) {
   if (!kpis) return null;
 
   const cards = [
+    {
+      label: "Total Games",
+      value: formatNumber(kpis.total_games),
+      description: "Total game records analyzed",
+    },
     {
       label: "Unique Game Titles",
       value: formatNumber(kpis.unique_titles),
@@ -31,11 +37,6 @@ export default function KpiCards({ kpis }) {
       label: "Genres",
       value: formatNumber(kpis.total_genres),
       description: "Unique game genres",
-    },
-    {
-      label: "Dataset Records",
-      value: formatNumber(kpis.total_games),
-      description: "Total game records analyzed",
     },
   ];
 

@@ -944,3 +944,182 @@ body,
   background: var(--panel);
   color: var(--text);
 }
+
+
+/* =========================================
+   DASHBOARD FILTER PANEL
+========================================= */
+
+.filter-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 26px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.filter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.filter-heading h2 {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 650;
+  margin: 6px 0 0;
+}
+
+.filter-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.filter-field > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.filter-field select,
+.filter-field input {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--panel-light);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-field select {
+  cursor: pointer;
+}
+
+.filter-field input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.filter-field select:focus,
+.filter-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.filter-field select option {
+  background: var(--panel-light);
+  color: var(--text);
+}
+
+.filter-reset {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 15px;
+  background: var(--panel-light);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-reset:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.filter-panel.error {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+/* Responsive filter layout */
+
+@media (max-width: 1000px) {
+  .filter-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .filter-panel {
+    padding: 16px;
+  }
+
+  .filter-heading {
+    align-items: flex-start;
+  }
+
+  .filter-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-reset {
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+}
+
+
+/* =========================================
+   EMPTY RESULTS STATE
+========================================= */
+
+.empty-state {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.empty-state-index {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.empty-state h2 {
+  color: var(--text);
+  font-size: 23px;
+  margin: 14px 0 8px;
+}
+
+.empty-state p {
+  max-width: 430px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.empty-reset {
+  color: var(--accent);
+  border-color: var(--accent);
+}
