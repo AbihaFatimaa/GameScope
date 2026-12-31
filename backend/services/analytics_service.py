@@ -15,20 +15,75 @@ DATA_PATH = (
 # Load dataset once
 df = pd.read_csv(DATA_PATH)
 
+def apply_dashboard_filters(
+    genre: str = None,
+    platform: str = None,
+    publisher: str = None,
+    year: int = None
+):
+    """Return dataset records matching the selected dashboard filters."""
 
-def get_dashboard_kpis():
-    """Return the main dashboard statistics."""
+    filtered = df.copy()
+
+    if genre:
+        filtered = filtered[
+            filtered["Genre"].str.casefold() == genre.casefold()
+        ]
+
+    if platform:
+        filtered = filtered[
+            filtered["Platform"].str.casefold() == platform.casefold()
+        ]
+
+    if publisher:
+        filtered = filtered[
+            filtered["Publisher"].str.casefold() == publisher.casefold()
+        ]
+
+    if year is not None:
+        filtered = filtered[
+            filtered["Year_of_Release"] == year
+        ]
+
+    return filtered
+def get_dashboard_kpis(
+    genre: str = None,
+    platform: str = None,
+    publisher: str = None,
+    year: int = None
+):
+    """Return dashboard statistics for the selected filters."""
+
+    filtered = apply_dashboard_filters(
+        genre=genre,
+        platform=platform,
+        publisher=publisher,
+        year=year
+    )
 
     return {
-    "total_games": int(len(df)),
-    "unique_titles": int(df["Name"].nunique()),
-    "total_global_sales": round(float(df["Global_Sales"].sum()), 2),
-    "total_platforms": int(df["Platform"].nunique()),
-    "total_genres": int(df["Genre"].nunique())
+        "total_games": int(len(filtered)),
+        "unique_titles": int(filtered["Name"].nunique()),
+        "total_global_sales": round(
+            float(filtered["Global_Sales"].sum()), 2
+        ),
+        "total_platforms": int(filtered["Platform"].nunique()),
+        "total_genres": int(filtered["Genre"].nunique())
     }
+def get_regional_sales(
+    genre: str = None,
+    platform: str = None,
+    publisher: str = None,
+    year: int = None
+):
+    """Return regional sales for the selected dashboard filters."""
 
-def get_regional_sales():
-    """Return total sales by region."""
+    filtered = apply_dashboard_filters(
+        genre=genre,
+        platform=platform,
+        publisher=publisher,
+        year=year
+    )
 
     regions = {
         "North America": "NA_Sales",
@@ -38,15 +93,28 @@ def get_regional_sales():
     }
 
     return {
-        region: round(float(df[column].sum()), 2)
+        region: round(float(filtered[column].sum()), 2)
         for region, column in regions.items()
     }
 
-def get_top_games(limit: int = 10):
-    """Return the highest-selling games."""
+def get_top_games(
+    limit: int = 10,
+    genre: str = None,
+    platform: str = None,
+    publisher: str = None,
+    year: int = None
+):
+    """Return the highest-selling games matching dashboard filters."""
+
+    filtered = apply_dashboard_filters(
+        genre=genre,
+        platform=platform,
+        publisher=publisher,
+        year=year
+    )
 
     top_games = (
-        df.groupby("Name", as_index=False)
+        filtered.groupby("Name", as_index=False)
         .agg(
             Global_Sales=("Global_Sales", "sum"),
             Platform=("Platform", "nunique")
@@ -64,11 +132,24 @@ def get_top_games(limit: int = 10):
     return top_games.to_dict(orient="records")
 
 
-def get_top_publishers(limit: int = 10):
-    """Return the highest-selling publishers."""
+def get_top_publishers(
+    limit: int = 10,
+    genre: str = None,
+    platform: str = None,
+    publisher: str = None,
+    year: int = None
+):
+    """Return the highest-selling publishers matching dashboard filters."""
+
+    filtered = apply_dashboard_filters(
+        genre=genre,
+        platform=platform,
+        publisher=publisher,
+        year=year
+    )
 
     top_publishers = (
-        df.groupby("Publisher", as_index=False)
+        filtered.groupby("Publisher", as_index=False)
         .agg(
             Global_Sales=("Global_Sales", "sum"),
             Game_Count=("Name", "nunique")
@@ -82,12 +163,23 @@ def get_top_publishers(limit: int = 10):
     )
 
     return top_publishers.to_dict(orient="records")
+def get_sales_trends(
+    genre: str = None,
+    platform: str = None,
+    publisher: str = None,
+    year: int = None
+):
+    """Return yearly sales and release trends for selected filters."""
 
-def get_sales_trends():
-    """Return yearly game releases and global sales trends."""
+    filtered = apply_dashboard_filters(
+        genre=genre,
+        platform=platform,
+        publisher=publisher,
+        year=year
+    )
 
     yearly_data = (
-        df.dropna(subset=["Year_of_Release"])
+        filtered.dropna(subset=["Year_of_Release"])
         .groupby("Year_of_Release", as_index=False)
         .agg(
             Global_Sales=("Global_Sales", "sum"),
@@ -107,11 +199,23 @@ def get_sales_trends():
 
     return yearly_data.to_dict(orient="records")
 
-def get_genre_performance():
-    """Compare sales performance across genres."""
+def get_genre_performance(
+    genre: str = None,
+    platform: str = None,
+    publisher: str = None,
+    year: int = None
+):
+    """Compare genre performance for the selected dashboard filters."""
+
+    filtered = apply_dashboard_filters(
+        genre=genre,
+        platform=platform,
+        publisher=publisher,
+        year=year
+    )
 
     genre_data = (
-        df.dropna(subset=["Genre"])
+        filtered.dropna(subset=["Genre"])
         .groupby("Genre", as_index=False)
         .agg(
             Global_Sales=("Global_Sales", "sum"),
@@ -128,11 +232,23 @@ def get_genre_performance():
 
     return genre_data.to_dict(orient="records")
 
-def get_platform_performance():
-    """Compare sales performance across platforms."""
+def get_platform_performance(
+    genre: str = None,
+    platform: str = None,
+    publisher: str = None,
+    year: int = None
+):
+    """Compare platform performance for selected dashboard filters."""
+
+    filtered = apply_dashboard_filters(
+        genre=genre,
+        platform=platform,
+        publisher=publisher,
+        year=year
+    )
 
     platform_data = (
-        df.dropna(subset=["Platform"])
+        filtered.dropna(subset=["Platform"])
         .groupby("Platform", as_index=False)
         .agg(
             Global_Sales=("Global_Sales", "sum"),
