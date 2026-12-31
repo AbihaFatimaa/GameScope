@@ -1,4 +1,3 @@
-
 from fastapi import APIRouter, Query
 
 from backend.services.analytics_service import (
@@ -131,8 +130,8 @@ def games_search(
     platform: str = None,
     publisher: str = None,
     year: int = None,
-    limit: int = 20,
-    offset: int = 0
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0)
 ):
     return search_games(
         search=search,

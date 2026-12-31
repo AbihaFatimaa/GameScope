@@ -1,5 +1,4 @@
-﻿
-import { useState } from "react";
+﻿import { useState } from "react";
 
 import { useDashboardData } from "../hooks/useDashboardData";
 
@@ -9,6 +8,7 @@ import TopGames from "../components/dashboard/TopGames";
 import TopPublishers from "../components/dashboard/TopPublishers";
 import RegionalSalesChart from "../components/charts/RegionalSalesChart";
 import SalesTrendsChart from "../components/charts/SalesTrendsChart";
+import { GenrePlatformCharts, ReleaseTrendsChart } from "../components/charts/MarketCharts";
 import ResearchAssistant from "../components/ai/ResearchAssistant";
 
 export default function Overview() {
@@ -96,7 +96,10 @@ export default function Overview() {
           <section className="chart-grid">
             <RegionalSalesChart regionalSales={regionalSales} />
             <SalesTrendsChart salesTrends={salesTrends} />
+            <ReleaseTrendsChart salesTrends={salesTrends} />
           </section>
+
+          <GenrePlatformCharts filters={filters} />
 
           <section className="leaderboard-grid">
             <TopGames games={topGames} />

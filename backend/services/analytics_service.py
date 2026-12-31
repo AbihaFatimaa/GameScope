@@ -1,6 +1,3 @@
-
-import platform
-
 import pandas as pd
 from pathlib import Path
 
@@ -368,7 +365,7 @@ def compare_games(game_names: list[str]):
         )
 
         comparisons.append({
-            "name": game_name,
+            "name": matched["Name"].iloc[0],
             "total_global_sales": round(
                 float(matched["Global_Sales"].sum()), 2
             ),
@@ -429,22 +426,27 @@ def compare_games(game_names: list[str]):
         "not_found": not_found
     }
 
+
 def get_filter_options():
+    game_popularity = (
+        df.groupby("Name", as_index=False)["Global_Sales"]
+        .sum()
+        .sort_values("Global_Sales", ascending=False)
+    )
+
     return {
-        "genres": sorted(
-            df["Genre"].dropna().unique().tolist()
-        ),
-        "platforms": sorted(
-            df["Platform"].dropna().unique().tolist()
-        ),
-        "publishers": sorted(
-            df["Publisher"].dropna().unique().tolist()
-        ),
+        "genres": sorted(df["Genre"].dropna().unique().tolist()),
+        "platforms": sorted(df["Platform"].dropna().unique().tolist()),
+        "publishers": sorted(df["Publisher"].dropna().unique().tolist()),
+        "developers": sorted(df["Developer"].dropna().unique().tolist()),
+        "game_titles": sorted(df["Name"].dropna().unique().tolist()),
+        "popular_games": game_popularity.head(100).to_dict(orient="records"),
         "years": sorted(
             int(year)
             for year in df["Year_of_Release"].dropna().unique()
         )
     }
+
 def get_regional_preferences():
     regions = {
         "North America": "NA_Sales",

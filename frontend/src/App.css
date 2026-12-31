@@ -1552,3 +1552,815 @@ body,
 .assistant-answer-text p:last-child {
   margin-bottom: 0;
 }
+
+/* =========================================
+   SIDEBAR BUTTON NAVIGATION
+========================================= */
+
+.sidebar-nav .nav-link {
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+}
+
+.sidebar-nav .nav-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   SHARED FEATURE PAGE STYLES
+========================================= */
+
+.feature-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.feature-panel {
+  width: 100%;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  margin: 7px 0 0;
+  color: var(--text);
+  font-size: 19px;
+}
+
+.section-heading p {
+  margin: 8px 0 0;
+}
+
+.feature-count,
+.unit-label,
+.muted-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.panel-description {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.feature-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 42px;
+  padding: 0 17px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.primary-button {
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.primary-button:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  color: var(--text);
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+  border-color: var(--accent);
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   COMPARISON PAGE
+========================================= */
+
+.comparison-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.comparison-input-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comparison-input-row label,
+.form-field label {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.comparison-input-row input,
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--panel-light);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.comparison-input-row input:focus,
+.form-field input:focus,
+.form-field select:focus {
+  border-color: var(--accent);
+}
+
+.remove-button {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 0 10px;
+}
+
+.comparison-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.comparison-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-light);
+}
+
+.comparison-card h3 {
+  margin: 9px 0 18px;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.comparison-sales {
+  display: block;
+  color: var(--accent);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.comparison-details {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.comparison-details p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.comparison-details strong {
+  color: var(--text);
+}
+
+.release-group {
+  margin-top: 24px;
+}
+
+.release-group h3 {
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+/* =========================================
+   SHARED TABLE STYLES
+========================================= */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.feature-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.feature-table th {
+  padding: 13px 14px;
+  text-align: left;
+  color: var(--muted);
+  background: var(--panel-light);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.feature-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.feature-table tbody tr:hover {
+  background: var(--panel-light);
+}
+
+.feature-table .game-name {
+  font-weight: 700;
+}
+
+/* =========================================
+   REGIONAL INSIGHTS
+========================================= */
+
+.regional-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.regional-summary-card {
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.regional-summary-card h2 {
+  margin: 13px 0 7px;
+  color: var(--accent);
+  font-size: clamp(22px, 3vw, 30px);
+}
+
+.regional-summary-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.regional-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.regional-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.regional-bar-label,
+.preference-item-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.regional-bar-track,
+.preference-track {
+  height: 10px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--panel-light);
+}
+
+.regional-bar-fill,
+.preference-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+.regional-percentage {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.regional-preference-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.preference-card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-light);
+}
+
+.preference-card h3 {
+  margin: 0 0 20px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.preference-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.preference-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preference-item-heading {
+  font-size: 12px;
+}
+
+.preference-item-heading strong:last-child {
+  color: var(--accent);
+}
+
+.preference-track {
+  height: 6px;
+}
+
+.data-note,
+.prediction-disclaimer {
+  padding: 15px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  background: var(--panel);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   SALES PREDICTION
+========================================= */
+
+.prediction-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.prediction-result {
+  padding: 30px;
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.prediction-result h2 {
+  margin: 12px 0;
+  color: var(--text);
+  font-size: 20px;
+}
+
+.prediction-value {
+  color: var(--accent);
+  font-size: clamp(38px, 6vw, 58px);
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.prediction-result p {
+  margin: 4px 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.prediction-caption {
+  display: block;
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* =========================================
+   RESPONSIVE FEATURE PAGES
+========================================= */
+
+@media (max-width: 760px) {
+  .comparison-inputs,
+  .prediction-form-grid,
+  .regional-summary-grid,
+  .regional-preference-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-panel {
+    padding: 17px;
+  }
+
+  .feature-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .feature-actions button {
+    width: 100%;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+}
+/* =========================================
+   GAME EXPLORER — COMPLETE STYLING
+========================================= */
+
+.game-explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.explorer-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.explorer-summary > div {
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  min-width: 0;
+}
+
+.explorer-summary h2 {
+  margin: 12px 0 5px;
+  color: var(--accent);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 27px;
+}
+
+.explorer-summary p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.explorer-controls {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.explorer-search {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.explorer-search label,
+.explorer-filters label {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.explorer-search input,
+.explorer-filters select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-light);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.explorer-search input:focus,
+.explorer-filters select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.explorer-search input::placeholder {
+  color: var(--muted);
+}
+
+.explorer-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 13px;
+}
+
+.explorer-filters > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.filter-reset {
+  min-height: 43px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-light);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.filter-reset:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.explorer-table-section {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.explorer-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.explorer-table-heading h2 {
+  margin: 7px 0 0;
+  color: var(--text);
+  font-size: 19px;
+}
+
+.explorer-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.explorer-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.explorer-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.explorer-table thead {
+  background: var(--panel-light);
+}
+
+.explorer-table th {
+  position: sticky;
+  top: 0;
+  padding: 14px 13px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.explorer-table td {
+  padding: 13px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.explorer-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.explorer-table tbody tr:hover {
+  background: var(--panel-light);
+}
+
+.explorer-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.explorer-table .game-name {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+
+.explorer-table .sales-value {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.explorer-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.explorer-pagination > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.explorer-pagination button {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--panel-light);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.explorer-pagination button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.explorer-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Responsive explorer layout */
+
+@media (max-width: 1050px) {
+  .explorer-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .explorer-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .explorer-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .explorer-table-heading,
+  .explorer-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .explorer-pagination {
+    gap: 12px;
+  }
+
+  .explorer-controls,
+  .explorer-table-section {
+    padding: 15px;
+  }
+}
+
+/* Searchable game dropdown */
+.game-select {
+  position: relative;
+  width: 100%;
+}
+
+.game-select > input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.game-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.game-select-option {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.game-select-option:hover,
+.game-select-option.selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.game-select-empty {
+  padding: 14px 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.game-select-meta {
+  padding: 9px 12px 5px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.game-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.game-option-sales {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}

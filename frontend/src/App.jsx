@@ -1,7 +1,39 @@
-﻿
-import { useState } from "react";
+﻿import { useState } from "react";
 import Overview from "./pages/Overview";
+import GameExplorer from "./pages/GameExplorer";
+import CompareGames from "./pages/CompareGames";
+import RegionalInsights from "./pages/RegionalInsights";
+import SalesPrediction from "./pages/SalesPrediction";
+import ResearchAssistant from "./components/ai/ResearchAssistant";
 import "./App.css";
+
+const navigation = [
+  {
+    section: "WORKSPACE",
+    items: [
+      { id: "overview", icon: "◈", label: "Overview" },
+      { id: "games", icon: "▦", label: "Game Explorer" },
+      { id: "comparison", icon: "⇄", label: "Compare Games" },
+      { id: "regions", icon: "◎", label: "Regional Insights" },
+    ],
+  },
+  {
+    section: "INTELLIGENCE",
+    items: [
+      { id: "prediction", icon: "⌁", label: "Sales Prediction" },
+      { id: "assistant", icon: "✳", label: "AI Research Assistant" },
+    ],
+  },
+];
+
+const pageTitles = {
+  overview: "Overview",
+  games: "Game Explorer",
+  comparison: "Compare Games",
+  regions: "Regional Insights",
+  prediction: "Sales Prediction",
+  assistant: "AI Research Assistant",
+};
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -12,10 +44,48 @@ function App() {
       : "crimson";
   });
 
+  const [activePage, setActivePage] = useState("overview");
+
   const handleThemeChange = (event) => {
     const selectedTheme = event.target.value;
     setTheme(selectedTheme);
     localStorage.setItem("gamescope-theme", selectedTheme);
+  };
+
+  const renderPage = () => {
+    switch (activePage) {
+      case "games":
+        return <GameExplorer />;
+      case "comparison":
+        return <CompareGames />;
+      case "regions":
+        return <RegionalInsights />;
+      case "prediction":
+        return <SalesPrediction />;
+      case "assistant":
+        return (
+          <main className="dashboard-content">
+            <header className="page-heading">
+              <div>
+                <span className="eyebrow">INTELLIGENCE</span>
+                <h1>AI Research Assistant</h1>
+                <p>
+                  Ask questions about video game sales, market trends,
+                  and the GameScope dataset.
+                </p>
+              </div>
+              <span className="live-indicator">
+                <span className="live-dot" />
+                AI CONNECTED
+              </span>
+            </header>
+            <ResearchAssistant />
+          </main>
+        );
+      case "overview":
+      default:
+        return <Overview />;
+    }
   };
 
   return (
@@ -29,35 +99,29 @@ function App() {
           </div>
         </div>
 
-        <div className="nav-section">
-          <span className="nav-label">WORKSPACE</span>
-          <nav className="sidebar-nav">
-            <a href="#overview" className="nav-link active">
-              <span>◈</span> Overview
-            </a>
-            <a href="#games" className="nav-link">
-              <span>▦</span> Game Explorer
-            </a>
-            <a href="#comparison" className="nav-link">
-              <span>⇄</span> Compare Games
-            </a>
-            <a href="#regions" className="nav-link">
-              <span>◎</span> Regional Insights
-            </a>
-          </nav>
-        </div>
+        {navigation.map((group) => (
+          <div className="nav-section" key={group.section}>
+            <span className="nav-label">{group.section}</span>
 
-        <div className="nav-section">
-          <span className="nav-label">INTELLIGENCE</span>
-          <nav className="sidebar-nav">
-            <a href="#prediction" className="nav-link">
-              <span>⌁</span> Sales Prediction
-            </a>
-            <a href="#assistant" className="nav-link">
-              <span>✳</span> AI Research Assistant
-            </a>
-          </nav>
-        </div>
+            <nav className="sidebar-nav">
+              {group.items.map((item) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={`nav-link ${
+                    activePage === item.id ? "active" : ""
+                  }`}
+                  onClick={() => setActivePage(item.id)}
+                  aria-current={activePage === item.id ? "page" : undefined}
+                  title={item.label}
+                >
+                  <span>{item.icon}</span>
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+          </div>
+        ))}
 
         <div className="sidebar-footer">
           <div className="status-indicator" />
@@ -73,12 +137,10 @@ function App() {
           <div className="breadcrumb">
             <span>Workspace</span>
             <span>/</span>
-            <strong>Overview</strong>
+            <strong>{pageTitles[activePage]}</strong>
           </div>
 
           <div className="topbar-right">
-           
-
             <select
               className="theme-select"
               value={theme}
@@ -94,7 +156,7 @@ function App() {
           </div>
         </header>
 
-        <Overview />
+        {renderPage()}
       </div>
     </div>
   );
