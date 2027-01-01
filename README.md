@@ -34,7 +34,15 @@ The dataset contains historical video game sales, platform information, genres, 
 - **Sales Prediction:** Estimate global sales using a Random Forest regression model.
 - **AI Research Assistant:** Ask natural-language questions using a Retrieval-Augmented Generation (RAG) pipeline.
 - **Source References:** View retrieved documents supporting AI responses.
+### **Theme Customization**
 
+GameScope offers three visual themes to personalize the dashboard experience:
+
+- **Obsidian Crimson (Default):** A sleek, dark interface with vibrant crimson accents.
+- **Inferno:** A bold, fiery theme featuring a dark background with orange and grey accents.
+- **Pastel Aurora:** A soft, modern theme with a light background and pastel purple and blue accents.
+
+Users can switch between themes to customize the dashboard's appearance while retaining the same functionality and data.
 ## 4. Technology Stack
 
 | Component | Technologies |
