@@ -42,7 +42,9 @@ export default function RegionalSalesChart({ regionalSales }) {
 
             <XAxis
               dataKey="region"
-              tick={{ fill: "var(--muted)", fontSize: 12 }}
+              tick={{ fill: "var(--muted)", fontSize: 11 }}
+              interval={0}
+              tickFormatter={(name) => (name === "North America" ? "N. America" : name)}
               axisLine={false}
               tickLine={false}
             />
@@ -87,4 +89,3 @@ export default function RegionalSalesChart({ regionalSales }) {
     </section>
   );
 }
-

@@ -2364,3 +2364,107 @@ body,
   font-size: 0.8rem;
   font-weight: 600;
 }
+
+/* =========================================
+   SCREEN SIZE ADJUSTMENTS
+   Keep this block at the end of the file.
+========================================= */
+
+/* Tablets and small laptops: stack side-by-side cards */
+@media (max-width: 1100px) {
+  .chart-grid,
+  .leaderboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones and portrait tablets: menu moves to the top */
+@media (max-width: 760px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    padding: 0 0 6px;
+  }
+
+  .brand > div:last-child {
+    display: block;
+  }
+
+  .nav-section,
+  .sidebar-nav {
+    display: contents;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .sidebar-nav .nav-link {
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    min-height: 40px;
+    gap: 7px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .nav-link > span {
+    font-size: 15px;
+  }
+
+  .section-heading,
+  .chart-header,
+  .filter-heading {
+    flex-wrap: wrap;
+  }
+
+  /* 16px stops iPhones zooming in when a field is tapped */
+  .app-shell input,
+  .app-shell select,
+  .app-shell textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    height: 60px;
+    gap: 8px;
+  }
+
+  /* Show only the current page name */
+  .breadcrumb span,
+  .profile-mark {
+    display: none;
+  }
+
+  .app-shell .theme-select {
+    max-width: 160px;
+  }
+
+  .assistant-question {
+    margin-left: 0;
+  }
+
+  .assistant-answer {
+    margin-right: 0;
+  }
+}
