@@ -1,5 +1,4 @@
 ﻿import os
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -14,13 +13,13 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Allowed frontend origins
+# Allowed local frontend origins
 origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
 
-# Add deployed frontend URL through environment variable
+# Add production frontend URL(s) from Railway
 frontend_url = os.getenv("FRONTEND_URL")
 
 if frontend_url:
@@ -33,6 +32,12 @@ if frontend_url:
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
+
+    # Allow GameScope's production and preview Vercel domains
+    allow_origin_regex=(
+        r"https://game-scope(?:-[a-z0-9]+)?(?:-abiha7)?\.vercel\.app"
+    ),
+
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
