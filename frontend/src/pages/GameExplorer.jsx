@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { api } from "../services/api";
+import { api, API_BASE_URL } from "../services/api";
 
-// Must match the backend address used in services/api.
-const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const PAGE_SIZE = 20;
 const emptyFilters = { search: "", genre: "", platform: "", publisher: "", year: "" };
 const filterFields = [
@@ -40,7 +38,7 @@ export default function GameExplorer() {
       });
 
       try {
-        const response = await fetch(`${API_URL}/analytics/games?${params}`, {
+        const response = await fetch(`${API_BASE_URL}/analytics/games?${params}`, {
           signal: controller.signal,
         });
         if (!response.ok) throw new Error(`Request failed (${response.status})`);

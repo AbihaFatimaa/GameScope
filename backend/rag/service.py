@@ -1,5 +1,4 @@
-﻿
-from pathlib import Path
+﻿from pathlib import Path
 from functools import lru_cache
 import json
 import os
@@ -157,6 +156,7 @@ def get_llm():
     )
 
 
+@lru_cache(maxsize=1)
 def get_vectorstore():
     """Load the FAISS vector store when document retrieval is needed."""
 

@@ -3,9 +3,8 @@ import {
   Bar, BarChart, CartesianGrid, Line, LineChart,
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
+import { API_BASE_URL } from "../../services/api";
 
-// Must match the backend address used in services/api.
-const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 const axis = { fill: "var(--muted)", fontSize: 11 };
 const tooltip = {
@@ -70,7 +69,7 @@ export function GenrePlatformCharts({ filters }) {
       Object.entries(filters).filter(([, value]) => value)
     );
     const load = async (path) => {
-      const response = await fetch(`${API_URL}/analytics/${path}?${params}`, {
+      const response = await fetch(`${API_BASE_URL}/analytics/${path}?${params}`, {
         signal: controller.signal,
       });
       if (!response.ok) throw new Error(`Request failed (${response.status})`);
